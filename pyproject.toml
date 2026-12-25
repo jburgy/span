@@ -19,9 +19,3 @@ dev = [
 
 [tool.pytest.ini_options]
 addopts = ["--doctest-modules"]
-
-[[tool.ty.overrides]]
-include = ["tests/**"]
-
-[tool.ty.overrides.rules]
-import-not-found = "ignore"
