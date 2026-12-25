@@ -1,6 +1,7 @@
 """Utilities to parse CME Span Risk Parameter Files."""
 
 import datetime as dt
+from typing import Any
 
 import cython
 
@@ -607,6 +608,9 @@ _RECORD_TYPES = {
 
 
 @cython.ccall
-def record(s: str) -> Base:
-    """Create PA2 record based on Record ID (first two characters)"""
+def record(s: str) -> Any:
+    """Create PA2 record based on Record ID (first two characters).
+
+    The concrete :class:`Base` subclass depends on the ID, hence :class:`~typing.Any`.
+    """
     return _RECORD_TYPES[s[:2]](s)

@@ -17,5 +17,6 @@ jobs:
           python-version: 3.13
       - run: uv sync
       - run: uv run pyright
+      - run: uv run ty check
       - uses: astral-sh/ruff-action@v3
       - run: uv run pytest
