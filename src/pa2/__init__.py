@@ -574,12 +574,12 @@ class SeriesIntracommoditySpreads(Base):
     leg2_ratio = Float(41, 47)
     leg2_market_side = Float(47, 48)
     leg3_month = Int(48, 52)
-    leg3_remaining = String(53, 55)
+    leg3_remaining = String(52, 55)
     leg3_ratio = Float(55, 61)
     leg3_market_side = Float(61, 62)
     leg4_month = Int(62, 66)
     leg4_remaining = String(66, 69)
-    leg4_ratio = Float(70, 75)
+    leg4_ratio = Float(69, 75)
     leg4_market_side = Float(75, 76)
 
 
