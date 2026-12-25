@@ -481,7 +481,7 @@ class DailyAdjustmentsRates(Base):
     """Daily Adjustment Rates / Value Maintenance Rates (Record Type: "V ")
     
     >>> record("V CMEGA        202506  202506200000000000000+P0000000000000+P 100100Y100100Y100100GSCIER")
-    DailyAdjustmentsRates(business_date=datetime.date(2025, 6, 20), commodity='GA', day='', exchange='CME', long_discount_or_premium='P', long_maintenance_rate=1.0, long_rate=0.0, month=202506, product_class='GSCIER', reset_long_down_threshold=1.0, reset_long_margin_flag='Y', reset_long_up_threshold=1.0, reset_short_down_threshold=1.0, reset_short_margin_flag='Y', reset_short_up_threshold=1.0, short_maintenance_rate=1.0, short_rate=0.0, short_rate_flag='')
+    DailyAdjustmentsRates(business_date=datetime.date(2025, 6, 20), commodity='GA', day='', exchange='CME', long_discount_or_premium='P', long_maintenance_rate=1.0, long_rate=0.0, month=202506, product_class='GSCIER', reset_long_down_threshold=1.0, reset_long_margin_flag='Y', reset_long_up_threshold=1.0, reset_short_down_threshold=1.0, reset_short_margin_flag='Y', reset_short_up_threshold=1.0, short_discount_or_premium='P', short_maintenance_rate=1.0, short_rate=0.0, short_rate_flag='')
     """
     exchange = String(2, 5)
     commodity = String(5, 15)
@@ -491,7 +491,7 @@ class DailyAdjustmentsRates(Base):
     long_rate = Float(31, 44, scale=-1e-6)
     long_discount_or_premium = String(45, 46)
     short_rate = Float(46, 59, scale=-1e-6)
-    long_discount_or_premium = String(60, 61)
+    short_discount_or_premium = String(60, 61)
     short_rate_flag = String(61, 62)
     long_maintenance_rate = Float(62, 65, scale=1e-2)
     short_maintenance_rate = Float(65, 68, scale=1e-2)
@@ -534,7 +534,7 @@ class CombinationUnderlyingLegs(Base):
     """Combination Underlying Legs (Record Type: "Z ")
 
     >>> record("Z CBT31        I/C  202507         001B010S         FUT202507  0000NL 0000000+")
-    CombinationUnderlyingLegs(combination_type='I/C', commodity='31', day='', exchange='CBT', leg_commodity='S', leg_contract_day='', leg_contract_month=202507, leg_contract_type='FUT', leg_number=1, leg_price=0.0, leg_price_available='N', leg_price_usage='L', leg_ratio=0.0, leg_relationship='B', month=202507)
+    CombinationUnderlyingLegs(combination_type='I/C', commodity='31', day='', exchange='CBT', leg_commodity='S', leg_contract_day='', leg_contract_month=202507, leg_contract_type='FUT', leg_number=1, leg_price=0.0, leg_price_available='N', leg_price_usage='L', leg_ratio=0.0, leg_ratio_code='010', leg_relationship='B', month=202507)
     """
 
     exchange = String(2, 5)
@@ -544,7 +544,7 @@ class CombinationUnderlyingLegs(Base):
     day = String(26, 28)
     leg_number = Int(35, 38)
     leg_relationship = String(38, 39)
-    leg_ratio = String(39, 42)
+    leg_ratio_code = String(39, 42)
     leg_commodity = String(42, 52)
     leg_contract_type = String(52, 55)
     leg_contract_month = Int(55, 61)
